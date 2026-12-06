@@ -98,14 +98,15 @@ Other planned scenarios remain Not Run.
 | Empty history | Empty state message | Empty state displayed | PASS |
 | Docker request | Record saved | Record displayed | PASS |
 | TCP/IP request | Record saved | Record displayed | PASS |
-| History ordering | Newest record first | Requires confirmation | Pending |
+| History ordering | Newest record first | Newest record displayed first | PASS |
 | Record details | Saved answer displayed | Answer and metadata displayed | PASS |
 | Backend unavailable | History remains accessible | History accessible | PASS |
 | Failed SQL request | Error displayed | Connection error displayed | PASS |
 | Failed request storage | No new record | History unchanged | PASS |
 | Delete record | Record removed | Confirmed by manual testing | PASS |
 | Clear confirmation | Confirmation dialog displayed | Dialog displayed | PASS |
-| Cancel clearing | Records remain | Requires confirmation | Pending |
-| Clear all records | Empty history | Requires confirmation | Pending |
+| Cancel clearing | Records remain | Records remain unchanged | PASS |
+| Clear all records | Empty history | Empty history displayed | PASS |
 | Restart after deletion | Deleted records remain absent | Confirmed by manual testing | PASS |
+
 
