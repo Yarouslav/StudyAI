@@ -32,3 +32,15 @@ client.models.generate_content()
 ## Обмеження
 AI може генерувати неточну інформацію.
 Робота залежить від інтернету та квоти API.
+
+## Lab 3 — Adaptive AI explanations
+
+DIFFICULTY_INSTRUCTIONS maps validated difficulty
+values to predefined prompt instructions.
+
+Beginner: simple language and everyday analogies.
+Intermediate: terminology and practical examples.
+Advanced: technical mechanisms and detailed examples.
+
+The Gemini model remains gemini-2.5-flash.
+No additional model training is required.

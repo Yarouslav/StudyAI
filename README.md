@@ -92,3 +92,23 @@ Swagger UI: http://127.0.0.1:8000/docs
 ## Автор
 
 Процюк Ярослав, група ІК-41.
+## Laboratory 3 — Vibe Coding and Knowledge Base
+
+StudyAI supports three explanation difficulty levels:
+
+- Beginner
+- Intermediate (default)
+- Advanced
+
+The feature uses Kotlin, Jetpack Compose,
+FastAPI, Pydantic and Gemini 2.5 Flash.
+
+Project documentation is available in the docs directory.
+AI planning experiments are stored in docs/experiments.
+
+### Testing results
+
+- Backend: 5/5 passed.
+- Android: 7/7 passed.
+- Additional regression tests: 3/3 passed.
+- Total: 15/15 executed tests passed.

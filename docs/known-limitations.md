@@ -18,3 +18,16 @@
 Не вводити реальні персональні, медичні
 або фінансові дані.
 Для публічного розгортання потрібен HTTPS.
+
+## Lab 3 — Remaining limitations
+
+- AI may not always follow the requested difficulty.
+- AI-generated facts may be inaccurate.
+- Prompt injection resistance is not guaranteed.
+- Advanced explanations may take longer to generate.
+- Markdown is displayed as plain text.
+- Performance measurements use individual requests.
+- Selected difficulty survives screen rotation,
+  but completed answers are not persisted.
+- Local history is not implemented.
+- Full regression and boundary coverage is incomplete.

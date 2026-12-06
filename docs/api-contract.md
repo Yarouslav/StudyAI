@@ -41,3 +41,36 @@ question: string, від 1 до 2000 символів.
 ## Compatibility
 Не змінювати існуючий контракт без необхідності.
 Нові параметри повинні мати значення за замовчуванням.
+
+## Lab 3 — API contract v1.1.0
+
+POST /explain
+
+Request example:
+
+{
+  "question": "What is Docker?",
+  "difficulty": "beginner"
+}
+
+Allowed difficulty values:
+- beginner
+- intermediate
+- advanced
+
+The difficulty field is optional.
+Default: intermediate.
+
+Response fields remain unchanged:
+- question
+- answer
+- model
+- response_time
+
+HTTP status codes:
+- 200: Success
+- 422: Validation error
+- 502: AI service error
+- 503: AI service configuration unavailable
+
+Invalid difficulty returns HTTP 422, not HTTP 400.

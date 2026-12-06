@@ -31,3 +31,15 @@
 ## ADR-008: Error handling
 Рішення: контрольовані HTTP-помилки та повідомлення UI.
 Причина: стабільність і захист внутрішніх деталей.
+
+## Lab 3 — Technical decisions
+
+- Use RadioButton for simple difficulty selection.
+- Use rememberSaveable to preserve selected difficulty.
+- Use Literal for backend validation.
+- Use intermediate as the default for compatibility.
+- Return HTTP 422 for invalid difficulty.
+- Preserve the existing API response structure.
+- Use predefined prompts instead of model training.
+- Avoid new external dependencies.
+- Disable difficulty selection during generation.

@@ -36,3 +36,13 @@
 5. Опиши виконані зміни та обмеження.
 6. Не вигадуй результати невиконаних тестів.
 7. Не виконуй commit або push без дозволу.
+
+## Lab 3 — Additional AI coding rules
+
+- Preserve the three supported difficulty values.
+- Maintain backward compatibility with older clients.
+- Do not change the default difficulty without approval.
+- Update API documentation when contracts change.
+- Test all difficulty levels after prompt changes.
+- Distinguish executed tests from planned tests.
+- Never claim unverified tests have passed.

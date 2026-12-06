@@ -23,3 +23,16 @@ FR-10: Відображення моделі та часу генерації.
 - Вибір рівня складності пояснення.
 - Історія запитань.
 - Генерація навчальних тестів.
+
+## Lab 3 — Implemented requirements
+
+- Select one of three difficulty levels.
+- Use intermediate by default.
+- Send difficulty to the backend.
+- Validate difficulty using Pydantic.
+- Adapt AI explanations to the selected level.
+- Disable difficulty selection during generation.
+- Preserve selected difficulty after screen rotation.
+- Maintain backward compatibility.
+
+All listed requirements passed manual testing.

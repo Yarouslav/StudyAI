@@ -22,3 +22,13 @@ https://github.com/Yarouslav/StudyAI
 
 ## Поточна версія
 Базовий функціональний AI-застосунок.
+
+## Lab 3 — Difficulty selection
+
+Implemented three explanation difficulty levels:
+- beginner
+- intermediate (default)
+- advanced
+
+Users can select a difficulty before sending a question.
+The feature is implemented in Android, backend and AI.

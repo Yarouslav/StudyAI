@@ -74,3 +74,19 @@ Other planned regression and boundary tests are Not Run.
 AI response accuracy is not guaranteed.
 Markdown formatting is displayed as plain text.
 Performance results are based on individual requests.
+
+## Lab 3 — Additional regression tests
+
+| ID | Scenario | HTTP | Status |
+|---|---|---|---|
+| T13 | GET /health | 200 | Passed |
+| T14 | Empty question | 422 | Passed |
+| T15 | Whitespace-only question | 422 | Passed |
+
+Final Lab 3 results:
+- Backend difficulty tests: 5/5.
+- Android integration tests: 7/7.
+- Additional regression tests: 3/3.
+- Total: 15/15 executed tests passed.
+
+Other planned scenarios remain Not Run.

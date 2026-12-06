@@ -28,3 +28,16 @@ Android використовує Kotlin Coroutines.
 
 ## Збереження даних
 Постійне збереження історії поки не реалізовано.
+
+## Lab 3 — Updated architecture
+
+Android UI (RadioButton)
+    -> JSON request (question, difficulty)
+    -> FastAPI POST /explain
+    -> Pydantic validation
+    -> Difficulty-specific prompt
+    -> Gemini 2.5 Flash
+    -> JSON response
+    -> Android UI
+
+No new dependencies or database components were added.
