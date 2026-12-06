@@ -32,3 +32,45 @@ Swagger UI.
 ## Regression Testing
 Після кожної зміни перевіряти попередні сценарії.
 Нові функції повинні мати окремі тестові сценарії.
+
+## Laboratory 3 — Difficulty Selection Testing
+
+### Backend tests
+
+| ID | Scenario | HTTP | Time, s | Status |
+|---|---|---|---|---|
+| T08 | Beginner | 200 | 3.11 | Passed |
+| T09 | Intermediate | 200 | 3.80 | Passed |
+| T10 | Advanced | 200 | 5.02 | Passed |
+| T11 | Missing difficulty | 200 | 3.93 | Passed |
+| T12 | Invalid difficulty: expert | 422 | - | Passed |
+
+### Android integration tests
+
+| ID | Scenario | Status |
+|---|---|---|
+| UI-01 | Beginner explanation | Passed |
+| UI-02 | Intermediate explanation | Passed |
+| UI-03 | Advanced explanation | Passed |
+| UI-04 | Empty question | Passed |
+| UI-05 | Difficulty locked during generation | Passed |
+| UI-06 | Difficulty saved after screen rotation | Passed |
+| UI-07 | Backend unavailable | Passed |
+
+### Results
+
+Backend: 5/5 passed.
+Android: 7/7 passed.
+Total: 12/12 executed tests passed.
+
+Average generation time for three difficulty levels:
+3.98 seconds.
+
+Advanced explanation generation: 5.02 seconds.
+
+### Remaining limitations
+
+Other planned regression and boundary tests are Not Run.
+AI response accuracy is not guaranteed.
+Markdown formatting is displayed as plain text.
+Performance results are based on individual requests.
