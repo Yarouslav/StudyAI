@@ -43,3 +43,15 @@
 - Use predefined prompts instead of model training.
 - Avoid new external dependencies.
 - Disable difficulty selection during generation.
+
+## Decision: prevent duplicate requests
+
+Problem: duplicate requests during rapid user interaction.
+
+Decision: atomic loading-state transition and
+a 1000 ms rapid-click protection interval.
+
+Reason: improve request consistency and avoid
+unnecessary AI API calls.
+
+Retest: PASS.

@@ -1,5 +1,6 @@
 ﻿package com.example.studyai.presentation
 
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.studyai.data.HistoryEntity
@@ -23,6 +24,8 @@ class StudyViewModel(
 
     private var lastFailedRequest: ExplanationRequest? = null
 
+    private var lastAcceptedClickTime: Long? = null
+
     fun updateQuestion(question: String) {
         if (_uiState.value.isLoading) return
 
@@ -43,6 +46,13 @@ class StudyViewModel(
         val state = _uiState.value
 
         if (state.isLoading) return
+
+        val now = (System.nanoTime() / 1_000_000L)
+        val previous = lastAcceptedClickTime
+
+        if (previous != null && now - previous < 1000L) return
+
+        lastAcceptedClickTime = now
 
         executeRequest(
             ExplanationRequest(
@@ -79,20 +89,22 @@ class StudyViewModel(
 
     private fun executeRequest(request: ExplanationRequest) {
 
-        if (_uiState.value.isLoading) return
+        val currentState = _uiState.value
+
+        if (currentState.isLoading) return
+
+        val loadingState = currentState.copy(
+            isLoading = true,
+            explanation = null,
+            error = null,
+            isSaved = false,
+            saveError = false,
+            canRetry = false
+        )
+
+        if (!_uiState.compareAndSet(currentState, loadingState)) return
 
         lastFailedRequest = null
-
-        _uiState.update {
-            it.copy(
-                isLoading = true,
-                explanation = null,
-                error = null,
-                isSaved = false,
-                saveError = false,
-                canRetry = false
-            )
-        }
 
         viewModelScope.launch {
 
@@ -183,4 +195,7 @@ class StudyViewModel(
         }
     }
 }
+
+
+
 

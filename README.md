@@ -172,3 +172,69 @@ Testing results:
 - AI quality evaluation: 97.14%.
 - Average generation time: 3.11 seconds.
 
+
+## Final version — Laboratory 7
+
+StudyAI supports:
+- AI educational explanations
+- Three difficulty levels
+- Local request history
+- Error handling and retry
+- AI quiz generation
+- Quiz score calculation
+- Protection against rapid repeated requests
+
+### Backend setup
+
+Open a terminal in the backend directory.
+
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+
+Create a .env file using .env.example and configure
+your Gemini API key.
+
+Start the backend:
+
+    python -m uvicorn main:app --host 0.0.0.0 --port 8000
+
+Health check:
+
+    http://127.0.0.1:8000/health
+
+Swagger documentation:
+
+    http://127.0.0.1:8000/docs
+
+Android emulator backend address:
+
+    http://10.0.2.2:8000
+
+### Android setup
+
+Open the project in Android Studio.
+Synchronize Gradle and start an Android emulator.
+
+Build the APK:
+
+    .\gradlew.bat assembleDebug
+
+Run automated tests:
+
+    .\gradlew.bat testDebugUnitTest
+
+APK location:
+
+    app/build/outputs/apk/debug/app-debug.apk
+
+### Final validation
+
+- Functional tests: 10/10
+- Automated tests: 31/31
+- API checks: 15/15
+- Fixed defects: 1
+- Manual AI quiz quality assessment: 95%
+
+See [Final validation](docs/lab7-final-validation.md)
+for testing details and limitations.

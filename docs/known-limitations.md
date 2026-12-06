@@ -64,3 +64,13 @@
 - The quality evaluation covers only three generated quizzes.
 - Automated test success does not guarantee factual AI accuracy.
 
+
+## Lab 7 evaluation limitations
+
+The final AI assessment uses a limited control dataset.
+HTTP success does not guarantee factual correctness.
+The AI model may generate ambiguous questions,
+technical inaccuracies and language errors.
+
+Mock testing validates application error handling,
+not the actual frequency of Gemini failures.

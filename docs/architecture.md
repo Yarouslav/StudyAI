@@ -107,3 +107,11 @@ Responsibilities:
 
 The existing explanation and local history features are preserved.
 
+
+## Lab 7 — Duplicate request protection
+
+StudyViewModel uses an atomic compareAndSet transition
+to prevent overlapping requests.
+
+A 1000 ms rapid-click protection interval was added.
+Existing loading-state and retry behavior are retained.
