@@ -43,3 +43,14 @@
 - Local history may be lost when application data is cleared or the application is uninstalled.
 - API keys and technical backend errors are not stored in history.
 
+
+## Lab 5 - Known limitations
+
+- The last failed request is stored in ViewModel memory.
+- Retry state is lost after Android process termination.
+- Real AI generation requires backend availability.
+- Unit tests use fake dependencies and do not verify
+  real HTTP communication or Room integration.
+- Automatic background retries are not implemented.
+- AI responses are displayed as plain text with Markdown syntax.
+

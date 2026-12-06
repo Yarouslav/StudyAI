@@ -110,3 +110,79 @@ Other planned scenarios remain Not Run.
 | Restart after deletion | Deleted records remain absent | Confirmed by manual testing | PASS |
 
 
+
+## Lab 5 - Testing results
+
+### Automated testing
+
+- ExplainUseCaseTest: 10 passed.
+- StudyViewModelTest: 4 passed.
+- ExampleUnitTest: 1 passed.
+
+Total: 15 tests.
+Failures: 0.
+Ignored: 0.
+Success rate: 100%.
+Duration: 0.158 seconds.
+
+### Manual regression testing
+
+- Successful AI explanation: PASS.
+- Advanced difficulty: PASS.
+- Empty question validation: PASS.
+- History storage: PASS.
+- History display: PASS.
+- History clearing confirmation: PASS.
+- History clearing: PASS.
+- Backend unavailable: PASS.
+- Generation after screen rotation: PASS (user observation).
+
+### Retry testing
+
+- Retry button after network failure: PASS.
+- Repeated failure: PASS.
+- Retry after backend restart: PASS.
+- Original question preserved: PASS.
+- Original difficulty preserved: PASS.
+- Successful response saved once: PASS.
+- Retry button hidden after success: PASS.
+- Retry unavailable for empty input: PASS.
+
+
+## Lab 5 - Testing results
+
+### Automated testing
+
+- ExplainUseCaseTest: 10 passed.
+- StudyViewModelTest: 4 passed.
+- ExampleUnitTest: 1 passed.
+
+Total: 15 tests.
+Failures: 0.
+Ignored: 0.
+Success rate: 100%.
+Duration: 0.158 seconds.
+
+### Manual regression testing
+
+- Successful AI explanation: PASS.
+- Advanced difficulty: PASS.
+- Empty question validation: PASS.
+- History storage: PASS.
+- History display: PASS.
+- History clearing confirmation: PASS.
+- History clearing: PASS.
+- Backend unavailable: PASS.
+- Generation after screen rotation: PASS (user observation).
+
+### Retry testing
+
+- Retry button after network failure: PASS.
+- Repeated failure: PASS.
+- Retry after backend restart: PASS.
+- Original question preserved: PASS.
+- Original difficulty preserved: PASS.
+- Successful response saved once: PASS.
+- Retry button hidden after success: PASS.
+- Retry unavailable for empty input: PASS.
+

@@ -274,6 +274,20 @@ fun StudyAIScreen(
             Spacer(modifier = Modifier.height(12.dp))
         }
 
+        if (state.canRetry && !state.isLoading) {
+
+            OutlinedButton(
+                onClick = viewModel::retryLastRequest,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+            ) {
+                Text("Повторити запит")
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
         if (state.saveError) {
 
             Text(
@@ -349,3 +363,4 @@ fun StudyAIScreen(
         }
     }
 }
+

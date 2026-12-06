@@ -3,7 +3,7 @@
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.studyai.data.HistoryEntity
-import com.example.studyai.data.HistoryRepository
+
 import com.example.studyai.domain.model.*
 import com.example.studyai.domain.usecase.ExplainUseCase
 import kotlinx.coroutines.CancellationException
@@ -14,12 +14,14 @@ import kotlinx.coroutines.launch
 
 class StudyViewModel(
     private val explainUseCase: ExplainUseCase,
-    private val historyRepository: HistoryRepository
+    private val saveHistory: suspend (HistoryEntity) -> Unit
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(StudyUiState())
 
     val uiState = _uiState.asStateFlow()
+
+    private var lastFailedRequest: ExplanationRequest? = null
 
     fun updateQuestion(question: String) {
         if (_uiState.value.isLoading) return
@@ -38,13 +40,48 @@ class StudyViewModel(
     }
 
     fun generateExplanation() {
+        val state = _uiState.value
 
-        val currentState = _uiState.value
+        if (state.isLoading) return
 
-        if (currentState.isLoading) return
+        executeRequest(
+            ExplanationRequest(
+                question = state.question,
+                difficulty = state.difficulty
+            )
+        )
+    }
 
-        val question = currentState.question
-        val difficulty = currentState.difficulty
+    fun retryLastRequest() {
+        if (_uiState.value.isLoading) return
+
+        val request = lastFailedRequest ?: return
+
+        _uiState.update {
+            it.copy(
+                question = request.question,
+                difficulty = request.difficulty
+            )
+        }
+
+        executeRequest(request)
+    }
+
+    private fun isRetryable(error: ExplanationError): Boolean {
+        return error in setOf(
+            ExplanationError.NETWORK,
+            ExplanationError.TIMEOUT,
+            ExplanationError.AI_ERROR,
+            ExplanationError.SERVICE_UNAVAILABLE,
+            ExplanationError.SERVER_ERROR
+        )
+    }
+
+    private fun executeRequest(request: ExplanationRequest) {
+
+        if (_uiState.value.isLoading) return
+
+        lastFailedRequest = null
 
         _uiState.update {
             it.copy(
@@ -52,7 +89,8 @@ class StudyViewModel(
                 explanation = null,
                 error = null,
                 isSaved = false,
-                saveError = false
+                saveError = false,
+                canRetry = false
             )
         }
 
@@ -62,8 +100,8 @@ class StudyViewModel(
 
                 when (
                     val result = explainUseCase(
-                        question,
-                        difficulty
+                        request.question,
+                        request.difficulty
                     )
                 ) {
 
@@ -71,23 +109,25 @@ class StudyViewModel(
 
                         val explanation = result.explanation
 
+                        lastFailedRequest = null
+
                         _uiState.update {
                             it.copy(
                                 explanation = explanation,
-                                answerDifficulty = difficulty
+                                answerDifficulty = request.difficulty,
+                                canRetry = false
                             )
                         }
 
                         try {
 
-                            historyRepository.insert(
+                            saveHistory(
                                 HistoryEntity(
-                                    question = question.trim(),
+                                    question = request.question.trim(),
                                     answer = explanation.answer,
-                                    difficulty = difficulty,
+                                    difficulty = request.difficulty,
                                     model = explanation.model,
-                                    responseTime =
-                                        explanation.responseTime
+                                    responseTime = explanation.responseTime
                                 )
                             )
 
@@ -96,7 +136,6 @@ class StudyViewModel(
                             }
 
                         } catch (e: CancellationException) {
-
                             throw e
 
                         } catch (e: Exception) {
@@ -109,21 +148,29 @@ class StudyViewModel(
 
                     is ExplanationResult.Failure -> {
 
+                        val retryable = isRetryable(result.error)
+
+                        lastFailedRequest =
+                            if (retryable) request else null
+
                         _uiState.update {
-                            it.copy(error = result.error)
+                            it.copy(
+                                error = result.error,
+                                canRetry = retryable
+                            )
                         }
                     }
                 }
 
             } catch (e: CancellationException) {
-
                 throw e
 
             } catch (e: Exception) {
 
                 _uiState.update {
                     it.copy(
-                        error = ExplanationError.UNKNOWN
+                        error = ExplanationError.UNKNOWN,
+                        canRetry = false
                     )
                 }
 
@@ -136,3 +183,4 @@ class StudyViewModel(
         }
     }
 }
+

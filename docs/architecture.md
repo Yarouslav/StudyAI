@@ -59,3 +59,32 @@ MainActivity -> HistoryRepository -> HistoryDao -> Room / SQLite.
 
 The backend and Gemini API remain unchanged.
 
+
+## Lab 5 - Refactored architecture
+
+Before refactoring, MainActivity contained:
+- UI rendering and state management.
+- HTTP requests and JSON parsing.
+- Input validation and error handling.
+- History storage logic.
+
+After refactoring:
+
+    MainActivity / StudyAIScreen
+        -> StudyViewModel
+        -> ExplainUseCase
+        -> ExplanationRepository
+            -> RealExplanationRepository
+                -> ExplanationRemoteDataSource
+                    -> FastAPI / Gemini
+            -> FakeExplanationRepository
+
+StudyViewModel also receives a history-saving operation
+through its constructor.
+
+AppContainer provides dependencies using constructor injection.
+
+StudyUiState represents the current screen state.
+
+The existing Room database and HistoryScreen are preserved.
+

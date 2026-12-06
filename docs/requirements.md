@@ -50,3 +50,16 @@ All listed requirements passed manual testing.
 - FR-09: Do not save failed or incomplete AI responses.
 - FR-10: Allow access to saved responses without backend connectivity.
 
+
+## Lab 5 - Additional requirements
+
+- Separate UI, domain and data responsibilities.
+- Support interchangeable real and fake repositories.
+- Validate questions before sending requests.
+- Handle technical errors using typed results.
+- Allow retrying the last failed request.
+- Preserve the original question and difficulty during retry.
+- Display the retry button only for retryable errors.
+- Save only successful explanations to history.
+- Support automated testing without external AI services.
+

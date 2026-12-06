@@ -11,5 +11,6 @@ data class StudyUiState(
     val isLoading: Boolean = false,
     val error: ExplanationError? = null,
     val isSaved: Boolean = false,
-    val saveError: Boolean = false
+    val saveError: Boolean = false,
+    val canRetry: Boolean = false
 )

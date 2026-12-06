@@ -43,7 +43,7 @@ class AppContainer(
             ) {
                 return StudyViewModel(
                     explainUseCase,
-                    historyRepository
+                    { entity -> historyRepository.insert(entity); Unit }
                 ) as T
             }
 
@@ -53,3 +53,4 @@ class AppContainer(
         }
     }
 }
+

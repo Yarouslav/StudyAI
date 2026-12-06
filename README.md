@@ -126,3 +126,27 @@ Features:
 - Clearing history with confirmation.
 - Persistent storage after application restart.
 
+
+## Laboratory work 5 - Architecture refactoring
+
+Variant A: Mobile client refactoring.
+
+Selected scenario: AI explanation generation.
+
+Implemented:
+- MVVM architecture.
+- Separation of UI, domain and data layers.
+- Constructor Dependency Injection.
+- Real and Fake ExplanationRepository.
+- Controlled error handling.
+- Retry of the last failed request.
+- Local history storage using Room.
+- 15 successful automated tests.
+
+### Build and testing
+
+    .\gradlew.bat :app:assembleDebug
+    .\gradlew.bat :app:testDebugUnitTest
+
+Unit tests do not require a running backend or Gemini API.
+
