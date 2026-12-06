@@ -1,8 +1,10 @@
 package com.example.studyai
 
 import android.os.Bundle
+import com.example.studyai.ui.theme.StudyAITheme
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -11,19 +13,28 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.studyai.ui.theme.StudyAITheme
+import com.example.studyai.HistoryScreen
+import com.example.studyai.data.HistoryEntity
+import com.example.studyai.data.HistoryRepository
+import com.example.studyai.data.StudyDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
 import org.json.JSONObject
+import org.json.JSONException
+import java.io.IOException
 import java.net.HttpURLConnection
+import java.net.SocketTimeoutException
 import java.net.URL
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -55,6 +66,7 @@ suspend fun getExplanation(
     val connection = url.openConnection() as HttpURLConnection
 
     try {
+
         connection.requestMethod = "POST"
 
         connection.setRequestProperty(
@@ -70,16 +82,20 @@ suspend fun getExplanation(
         connection.doOutput = true
 
         val json = JSONObject()
+
         json.put("question", question)
         json.put("difficulty", difficulty)
 
         connection.outputStream.use {
-            it.write(json.toString().toByteArray(Charsets.UTF_8))
+            it.write(
+                json.toString().toByteArray(Charsets.UTF_8)
+            )
         }
 
         val status = connection.responseCode
 
         if (status != 200) {
+
             val message = when (status) {
                 422 -> "Некоректне запитання або рівень складності"
                 502 -> "Помилка AI-сервісу"
@@ -96,6 +112,14 @@ suspend fun getExplanation(
 
         val result = JSONObject(response)
 
+        if (
+            result.isNull("answer") ||
+            result.isNull("model") ||
+            result.isNull("response_time")
+        ) {
+            throw JSONException("Incomplete AI response")
+        }
+
         AIResponse(
             answer = result.getString("answer"),
             model = result.getString("model"),
@@ -110,12 +134,51 @@ suspend fun getExplanation(
 @Composable
 fun StudyAIScreen() {
 
-    var question by rememberSaveable { mutableStateOf("") }
-    var answer by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf("") }
-    var model by remember { mutableStateOf("") }
-    var responseTime by remember { mutableStateOf(0.0) }
-    var isLoading by remember { mutableStateOf(false) }
+    // Підключення локальної бази даних Room
+
+    val context = LocalContext.current
+
+    val repository = remember {
+        HistoryRepository(
+            StudyDatabase.getDatabase(context).historyDao()
+        )
+    }
+
+    // Стан екрана історії
+
+    var showHistory by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    // Основні змінні застосунку
+
+    var question by rememberSaveable {
+        mutableStateOf("")
+    }
+
+    var answer by remember {
+        mutableStateOf("")
+    }
+
+    var error by remember {
+        mutableStateOf("")
+    }
+
+    var model by remember {
+        mutableStateOf("")
+    }
+
+    var responseTime by remember {
+        mutableStateOf(0.0)
+    }
+
+    var isLoading by remember {
+        mutableStateOf(false)
+    }
+
+    var saveMessage by remember {
+        mutableStateOf("")
+    }
 
     var difficulty by rememberSaveable {
         mutableStateOf("intermediate")
@@ -132,6 +195,26 @@ fun StudyAIScreen() {
     )
 
     val scope = rememberCoroutineScope()
+
+    // Навігація до історії
+
+    BackHandler(enabled = showHistory) {
+        showHistory = false
+    }
+
+    if (showHistory) {
+
+        HistoryScreen(
+            repository = repository,
+            onBack = {
+                showHistory = false
+            }
+        )
+
+        return
+    }
+
+    // Головний екран
 
     Column(
         modifier = Modifier
@@ -159,10 +242,16 @@ fun StudyAIScreen() {
 
         Spacer(modifier = Modifier.height(32.dp))
 
+        // Поле введення запитання
+
         OutlinedTextField(
             value = question,
-            onValueChange = { question = it },
-            label = { Text("Навчальне запитання") },
+            onValueChange = {
+                question = it
+            },
+            label = {
+                Text("Навчальне запитання")
+            },
             placeholder = {
                 Text("Наприклад, що таке Docker?")
             },
@@ -173,6 +262,8 @@ fun StudyAIScreen() {
         )
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        // Вибір рівня складності
 
         Text(
             text = "Рівень складності пояснення",
@@ -192,7 +283,9 @@ fun StudyAIScreen() {
 
                 RadioButton(
                     selected = difficulty == value,
-                    onClick = { difficulty = value },
+                    onClick = {
+                        difficulty = value
+                    },
                     enabled = !isLoading
                 )
 
@@ -202,6 +295,7 @@ fun StudyAIScreen() {
 
         Text(
             text = when (difficulty) {
+
                 "beginner" ->
                     "Прості слова та зрозумілі приклади."
 
@@ -218,16 +312,21 @@ fun StudyAIScreen() {
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        // Кнопка генерації відповіді
+
         Button(
             onClick = {
 
                 error = ""
                 answer = ""
+                saveMessage = ""
 
                 if (question.isBlank()) {
+
                     error = "Введіть запитання"
 
                 } else if (question.length > 2000) {
+
                     error = "Максимум 2000 символів"
 
                 } else {
@@ -238,34 +337,88 @@ fun StudyAIScreen() {
                     isLoading = true
 
                     scope.launch {
+
                         try {
+
+                            // Отримання відповіді від backend
 
                             val result = getExplanation(
                                 requestedQuestion,
                                 requestedDifficulty
                             )
 
+                            // Перевірка коректності відповіді
+
+                            if (
+                                result.answer.isBlank() ||
+                                result.model.isBlank() ||
+                                !result.responseTime.isFinite() ||
+                                result.responseTime < 0
+                            ) {
+                                throw JSONException(
+                                    "Invalid AI response"
+                                )
+                            }
+
+                            // Відображення відповіді
+
                             answer = result.answer
                             model = result.model
                             responseTime = result.responseTime
                             answerDifficulty = requestedDifficulty
 
-                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            // Збереження успішної відповіді в Room
+
+                            try {
+
+                                repository.insert(
+                                    HistoryEntity(
+                                        question = requestedQuestion,
+                                        answer = result.answer,
+                                        difficulty = requestedDifficulty,
+                                        model = result.model,
+                                        responseTime = result.responseTime,
+                                        createdAt = System.currentTimeMillis(),
+                                        status = "готово"
+                                    )
+                                )
+
+                                saveMessage =
+                                    "Відповідь збережено в історії"
+
+                            } catch (e: CancellationException) {
+
+                                throw e
+
+                            } catch (e: Exception) {
+
+                                error =
+                                    "Не вдалося зберегти відповідь в історії"
+                            }
+
+                        } catch (e: CancellationException) {
+
                             throw e
 
-                        } catch (e: java.net.SocketTimeoutException) {
+                        } catch (e: SocketTimeoutException) {
+
                             error = "Перевищено час очікування"
 
-                        } catch (e: java.io.IOException) {
-                            error = "Не вдалося підключитися до сервера"
+                        } catch (e: IOException) {
 
-                        } catch (e: org.json.JSONException) {
+                            error =
+                                "Не вдалося підключитися до сервера"
+
+                        } catch (e: JSONException) {
+
                             error = "Некоректна відповідь сервера"
 
                         } catch (e: Exception) {
+
                             error = e.message ?: "Виникла помилка"
 
                         } finally {
+
                             isLoading = false
                         }
                     }
@@ -279,7 +432,25 @@ fun StudyAIScreen() {
             Text("Отримати пояснення")
         }
 
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Нова кнопка історії запитів
+
+        OutlinedButton(
+            onClick = {
+                showHistory = true
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            enabled = !isLoading
+        ) {
+            Text("Історія запитів")
+        }
+
         Spacer(modifier = Modifier.height(24.dp))
+
+        // Індикатор завантаження
 
         if (isLoading) {
 
@@ -290,6 +461,8 @@ fun StudyAIScreen() {
             Text("AI генерує відповідь...")
         }
 
+        // Відображення помилок
+
         if (error.isNotEmpty()) {
 
             Card(
@@ -299,13 +472,33 @@ fun StudyAIScreen() {
                         MaterialTheme.colorScheme.errorContainer
                 )
             ) {
+
                 Text(
                     text = error,
                     modifier = Modifier.padding(16.dp),
-                    color = MaterialTheme.colorScheme.onErrorContainer
+                    color =
+                        MaterialTheme.colorScheme.onErrorContainer
                 )
             }
+
+            Spacer(modifier = Modifier.height(12.dp))
         }
+
+        // Повідомлення про збереження
+
+        if (saveMessage.isNotEmpty()) {
+
+            Text(
+                text = saveMessage,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
+        // Відображення відповіді AI
 
         if (answer.isNotEmpty()) {
 
