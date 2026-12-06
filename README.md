@@ -112,3 +112,17 @@ AI planning experiments are stored in docs/experiments.
 - Android: 7/7 passed.
 - Additional regression tests: 3/3 passed.
 - Total: 15/15 executed tests passed.
+
+## Lab 4 - Local data storage
+
+StudyAI uses Room (SQLite) to store successful AI responses locally.
+
+Features:
+- Automatic saving of successful AI responses.
+- History sorted from newest to oldest.
+- Detailed view of saved questions and answers.
+- Access to history without a backend connection.
+- Deletion of individual records.
+- Clearing history with confirmation.
+- Persistent storage after application restart.
+

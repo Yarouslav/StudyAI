@@ -31,3 +31,15 @@
   but completed answers are not persisted.
 - Local history is not implemented.
 - Full regression and boundary coverage is incomplete.
+
+## Lab 4 - Known limitations
+
+- History is stored only on the local device.
+- No cloud synchronization between devices.
+- No user accounts.
+- New AI explanations require backend connectivity.
+- Offline request queue is not implemented.
+- Markdown formatting is displayed as plain text.
+- Local history may be lost when application data is cleared or the application is uninstalled.
+- API keys and technical backend errors are not stored in history.
+

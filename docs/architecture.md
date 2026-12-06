@@ -41,3 +41,21 @@ Android UI (RadioButton)
     -> Android UI
 
 No new dependencies or database components were added.
+
+## Lab 4 - Local storage architecture
+
+The Android application includes a local Room database.
+
+Components:
+- HistoryEntity: database table structure.
+- HistoryDao: insert, read and delete operations.
+- StudyDatabase: Room database configuration.
+- HistoryRepository: data access abstraction.
+- HistoryScreen: history list and detailed view.
+- MainActivity: integration of AI responses with local storage.
+
+Data flow:
+MainActivity -> HistoryRepository -> HistoryDao -> Room / SQLite.
+
+The backend and Gemini API remain unchanged.
+

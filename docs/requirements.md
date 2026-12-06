@@ -36,3 +36,17 @@ FR-10: Відображення моделі та часу генерації.
 - Maintain backward compatibility.
 
 All listed requirements passed manual testing.
+
+## Lab 4 - Functional requirements
+
+- FR-01: Save successful and valid AI responses locally.
+- FR-02: Store ID, question, answer, difficulty, model, response time, creation date and status.
+- FR-03: Display history in reverse chronological order.
+- FR-04: Display an empty history message.
+- FR-05: Open saved questions and answers.
+- FR-06: Delete individual history records.
+- FR-07: Clear history with user confirmation.
+- FR-08: Preserve local records after application restart.
+- FR-09: Do not save failed or incomplete AI responses.
+- FR-10: Allow access to saved responses without backend connectivity.
+
