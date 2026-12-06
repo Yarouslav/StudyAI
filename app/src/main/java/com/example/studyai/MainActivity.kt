@@ -22,6 +22,8 @@ import com.example.studyai.data.HistoryRepository
 import com.example.studyai.di.AppContainer
 import com.example.studyai.domain.model.ExplanationError
 import com.example.studyai.presentation.StudyViewModel
+import com.example.studyai.presentation.QuizViewModel
+import com.example.studyai.presentation.QuizScreen
 import com.example.studyai.ui.theme.StudyAITheme
 
 class MainActivity : ComponentActivity() {
@@ -44,10 +46,29 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    StudyAIScreen(
-                        viewModel = studyViewModel,
-                        historyRepository = container.historyRepository
+                    var showQuiz by rememberSaveable {
+                        mutableStateOf(false)
+                    }
+
+                    val quizViewModel: QuizViewModel = viewModel(
+                        factory = container.viewModelFactory
                     )
+
+                    if (showQuiz) {
+
+                        QuizScreen(
+                            viewModel = quizViewModel,
+                            onBack = { showQuiz = false }
+                        )
+
+                    } else {
+
+                        StudyAIScreen(
+                            viewModel = studyViewModel,
+                            historyRepository = container.historyRepository,
+                            onOpenQuiz = { showQuiz = true }
+                        )
+                    }
                 }
             }
         }
@@ -103,7 +124,8 @@ private fun errorMessage(error: ExplanationError): String {
 @Composable
 fun StudyAIScreen(
     viewModel: StudyViewModel,
-    historyRepository: HistoryRepository
+    historyRepository: HistoryRepository,
+    onOpenQuiz: () -> Unit
 ) {
 
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -243,6 +265,18 @@ fun StudyAIScreen(
             Text("Історія запитів")
         }
 
+        Spacer(modifier = Modifier.height(12.dp))
+
+        OutlinedButton(
+            onClick = onOpenQuiz,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            enabled = !state.isLoading
+        ) {
+            Text("AI-тестування")
+        }
+
         Spacer(modifier = Modifier.height(24.dp))
 
         if (state.isLoading) {
@@ -363,4 +397,5 @@ fun StudyAIScreen(
         }
     }
 }
+
 

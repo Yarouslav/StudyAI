@@ -5,17 +5,23 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.studyai.data.HistoryRepository
 import com.example.studyai.data.StudyDatabase
-import com.example.studyai.data.remote.ExplanationRemoteDataSource
-import com.example.studyai.data.repository.RealExplanationRepository
-import com.example.studyai.domain.repository.ExplanationRepository
-import com.example.studyai.domain.usecase.ExplainUseCase
-import com.example.studyai.presentation.StudyViewModel
+import com.example.studyai.data.remote.*
+import com.example.studyai.data.repository.*
+import com.example.studyai.domain.repository.*
+import com.example.studyai.domain.usecase.*
+import com.example.studyai.presentation.*
 
 class AppContainer(
     context: Context,
+
     repository: ExplanationRepository =
         RealExplanationRepository(
             ExplanationRemoteDataSource()
+        ),
+
+    quizRepository: QuizRepository =
+        RealQuizRepository(
+            QuizRemoteDataSource()
         )
 ) {
 
@@ -29,6 +35,13 @@ class AppContainer(
         repository
     )
 
+    private val generateQuizUseCase = GenerateQuizUseCase(
+        quizRepository
+    )
+
+    private val calculateQuizScoreUseCase =
+        CalculateQuizScoreUseCase()
+
     val viewModelFactory = object : ViewModelProvider.Factory {
 
         @Suppress("UNCHECKED_CAST")
@@ -36,14 +49,22 @@ class AppContainer(
             modelClass: Class<T>
         ): T {
 
-            if (
-                modelClass.isAssignableFrom(
-                    StudyViewModel::class.java
-                )
-            ) {
+            if (modelClass == StudyViewModel::class.java) {
+
                 return StudyViewModel(
                     explainUseCase,
-                    { entity -> historyRepository.insert(entity); Unit }
+                    { entity ->
+                        historyRepository.insert(entity)
+                        Unit
+                    }
+                ) as T
+            }
+
+            if (modelClass == QuizViewModel::class.java) {
+
+                return QuizViewModel(
+                    generateQuizUseCase,
+                    calculateQuizScoreUseCase
                 ) as T
             }
 
@@ -53,4 +74,3 @@ class AppContainer(
         }
     }
 }
-

@@ -150,3 +150,25 @@ Implemented:
 
 Unit tests do not require a running backend or Gemini API.
 
+
+## Lab 6 - AI Quiz Generation
+
+Implemented a new AI-powered quiz feature.
+
+Features:
+- Quiz generation by educational topic.
+- Three difficulty levels.
+- Five questions with four answer options.
+- Immediate answer validation and explanations.
+- Final score and percentage calculation.
+- Detailed answer analysis.
+- Input validation and network error handling.
+
+API endpoint: POST /quiz
+
+Testing results:
+- 31 automated tests passed.
+- 0 failures.
+- AI quality evaluation: 97.14%.
+- Average generation time: 3.11 seconds.
+

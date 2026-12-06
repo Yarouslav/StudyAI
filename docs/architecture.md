@@ -88,3 +88,22 @@ StudyUiState represents the current screen state.
 
 The existing Room database and HistoryScreen are preserved.
 
+
+## Lab 6 - Quiz Architecture
+
+The AI Quiz feature follows the existing layered architecture
+and MVVM principles introduced in Lab 5.
+
+Data flow:
+
+Quiz UI -> ViewModel -> Use Cases -> Repository -> Remote Data Source
+-> FastAPI POST /quiz -> Gemini API
+
+Responsibilities:
+- Presentation: quiz interface and UI state.
+- Domain: quiz models, validation and score calculation.
+- Data: HTTP requests and response processing.
+- Backend: prompt construction and AI quiz generation.
+
+The existing explanation and local history features are preserved.
+

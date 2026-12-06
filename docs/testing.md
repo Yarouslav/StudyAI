@@ -186,3 +186,48 @@ Duration: 0.158 seconds.
 - Retry button hidden after success: PASS.
 - Retry unavailable for empty input: PASS.
 
+
+## Lab 6 - Testing Results
+
+### Automated tests
+
+Total tests: 31
+Passed: 31
+Failed: 0
+Ignored: 0
+Success rate: 100%
+Execution time: 0.201 seconds
+
+Package distribution:
+- com.example.studyai: 1 test
+- com.example.studyai.domain.usecase: 26 tests
+- com.example.studyai.presentation: 4 tests
+
+### Manual API tests
+
+| Scenario | Expected | Actual | Status |
+|---|---|---|---|
+| Python beginner | HTTP 200 | HTTP 200 | PASS |
+| Docker intermediate | HTTP 200 | HTTP 200 | PASS |
+| TCP/IP advanced | HTTP 200 | HTTP 200 | PASS |
+| Empty topic | HTTP 422 | HTTP 422 | PASS |
+| Whitespace topic | HTTP 422 | HTTP 422 | PASS |
+| Invalid difficulty | HTTP 422 | HTTP 422 | PASS |
+
+### Manual mobile tests
+
+| Scenario | Status |
+|---|---|
+| Open AI Quiz screen | PASS |
+| Generate five questions | PASS |
+| Select an answer | PASS |
+| Check correct answer | PASS |
+| Check incorrect answer | PASS |
+| Display explanation | PASS |
+| Navigate between questions | PASS |
+| Calculate final score: 3/5 = 60% | PASS |
+| Display answer analysis | PASS |
+| Validate empty topic | PASS |
+| Handle unavailable backend | PASS |
+| Preserve explanation history | PASS |
+

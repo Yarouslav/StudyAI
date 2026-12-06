@@ -63,3 +63,18 @@ All listed requirements passed manual testing.
 - Save only successful explanations to history.
 - Support automated testing without external AI services.
 
+
+## Lab 6 - AI Quiz Requirements
+
+- The user can enter an educational topic.
+- The user can select a difficulty level.
+- The system generates five questions.
+- Each question contains four answer options.
+- The user can select and check an answer.
+- The system displays the correct answer and explanation.
+- The system calculates the final score and percentage.
+- The system displays detailed answer analysis.
+- Empty topics must be rejected.
+- Network errors must be handled without crashing.
+- Existing explanation and history functionality must remain available.
+

@@ -1,4 +1,4 @@
-import os
+﻿import os
 import time
 from typing import Literal
 
@@ -14,7 +14,7 @@ MODEL = os.getenv("GEMINI_MODEL")
 
 app = FastAPI(
     title="StudyAI API",
-    version="1.1.0"
+    version="1.2.0"
 )
 
 DIFFICULTY_INSTRUCTIONS = {
@@ -147,3 +147,7 @@ def explain(request: ExplainRequest):
             status_code=502,
             detail="Помилка AI-сервісу. Спробуйте пізніше."
         )
+
+from quiz import router as quiz_router
+app.include_router(quiz_router)
+

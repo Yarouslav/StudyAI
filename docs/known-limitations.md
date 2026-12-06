@@ -54,3 +54,13 @@
 - Automatic background retries are not implemented.
 - AI responses are displayed as plain text with Markdown syntax.
 
+
+## Lab 6 - AI Quiz Limitations
+
+- Quiz generation requires an available backend and AI service.
+- AI-generated questions may contain factual inaccuracies.
+- Generated explanations may contain grammatical errors.
+- Difficulty relevance may vary between generations.
+- The quality evaluation covers only three generated quizzes.
+- Automated test success does not guarantee factual AI accuracy.
+

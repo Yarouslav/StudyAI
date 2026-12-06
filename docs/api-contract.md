@@ -74,3 +74,39 @@ HTTP status codes:
 - 503: AI service configuration unavailable
 
 Invalid difficulty returns HTTP 422, not HTTP 400.
+
+## POST /quiz
+
+Generates an educational quiz using Gemini AI.
+
+Request:
+{
+  "topic": "Docker",
+  "difficulty": "intermediate"
+}
+
+Supported difficulty levels:
+- beginner
+- intermediate
+- advanced
+
+Response fields:
+- topic
+- difficulty
+- questions
+- model
+- response_time
+
+Each question contains:
+- question
+- options
+- correct_index
+- explanation
+
+The quiz contains five questions with four options each.
+The correct_index field uses zero-based indexing (0-3).
+
+HTTP status codes:
+- 200: Successful generation.
+- 422: Invalid request data.
+
