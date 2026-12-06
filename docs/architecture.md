@@ -1,0 +1,30 @@
+﻿# System Architecture
+
+## Компоненти
+1. Android-клієнт: Kotlin, Jetpack Compose.
+2. Backend: Python, FastAPI, Uvicorn.
+3. AI-сервіс: Google Gemini API.
+
+## Потік даних
+Android -> HTTP POST /explain -> FastAPI
+FastAPI -> Gemini API -> FastAPI
+FastAPI -> JSON response -> Android
+
+## Структура проєкту
+- app/ — мобільний застосунок.
+- backend/main.py — серверна логіка.
+- backend/requirements.txt — залежності Python.
+- backend/.env — секретні налаштування.
+- backend/.gitignore — правила ігнорування файлів.
+- docs/ — база знань про проєкт.
+
+## Мережевий зв'язок
+Backend: http://127.0.0.1:8000
+Android Emulator: http://10.0.2.2:8000
+
+## Асинхронність
+Android використовує Kotlin Coroutines.
+Мережеві операції виконуються через Dispatchers.IO.
+
+## Збереження даних
+Постійне збереження історії поки не реалізовано.
